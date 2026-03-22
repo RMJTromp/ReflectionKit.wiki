@@ -42,7 +42,6 @@ MyClass instance = reflected.constructor().newInstance("arg");
 | [ReflectedField](ReflectedField) | Field access — get, set, type filter, annotations |
 | [ReflectedMethod](ReflectedMethod) | Method invocation — overload resolution, return type filter, functional adapters |
 | [ReflectedConstructor](ReflectedConstructor) | Constructor invocation — instantiation, overload resolution |
-| [ReflectionException](ReflectionException) | Error handling |
 
 ## Requirements
 
