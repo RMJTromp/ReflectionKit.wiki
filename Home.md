@@ -36,12 +36,17 @@ MyClass instance = reflected.constructor().newInstance("arg");
 
 | Page | Description |
 |------|-------------|
-| [ReflectionKit](ReflectionKit) | Entry point — `query()` factory methods |
+| [ReflectionKit](ReflectionKit) | Entry point — `query()` and `map()` factory methods |
 | [ReflectedClass](ReflectedClass) | Class-level reflection, hierarchy navigation |
 | [ReflectedObject](ReflectedObject) | Instance-level reflection |
 | [ReflectedField](ReflectedField) | Field access — get, set, type filter, annotations |
 | [ReflectedMethod](ReflectedMethod) | Method invocation — overload resolution, return type filter, functional adapters |
 | [ReflectedConstructor](ReflectedConstructor) | Constructor invocation — instantiation, overload resolution |
+| [MappedProxy](MappedProxy) | Proxy mapping — map opaque objects to typed abstract classes |
+| [@Proxy](Proxy) | Annotation — marks an abstract class as a proxy definition |
+| [@Alias](Alias) | Annotation — maps fields/methods to alternative names on the target |
+| [@FieldAccess](FieldAccess) | Annotation — forces direct field resolution, skips method lookup |
+| [MappedBase](MappedBase) | Optional base class — `field()`, `call()`, `getTarget()` helpers |
 
 ## Requirements
 

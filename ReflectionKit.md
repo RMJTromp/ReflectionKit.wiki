@@ -62,7 +62,31 @@ String greeting = ReflectionKit.query(user).method("greet").call();
 
 ---
 
-## Choosing Between the Two
+### `map(Object instance)`
+
+Creates a [`MappedProxy`](MappedProxy) for mapping an opaque object to a clean [`@Proxy`](Proxy)-annotated abstract class. Use this when you want to define a typed API over an object whose class you cannot modify.
+
+**Parameters:**
+- `instance` — the target object (must not be `null`)
+
+**Returns:** `MappedProxy`
+
+**Throws:** `ReflectionException` if `instance` is `null`
+
+```java
+// Map an opaque object to a proxy class
+Player player = ReflectionKit.map(craftPlayer).to(Player.class);
+
+// Access fields and methods through the proxy
+System.out.println(player.name);
+player.attack(enemy);
+```
+
+See [`MappedProxy`](MappedProxy) for full documentation on proxy definitions, field resolution, method interception, and annotations.
+
+---
+
+## Choosing Between the Three
 
 | Scenario | Method |
 |----------|--------|
@@ -71,4 +95,6 @@ String greeting = ReflectionKit.query(user).method("greet").call();
 | Inspect class hierarchy | `query(MyClass.class)` |
 | Read/write instance fields | `query(myObject)` |
 | Call instance methods | `query(myObject)` |
-| Access static members from an instance | Either works |
+| Access static members from an instance | Either `query()` variant |
+| Map an opaque object to a typed proxy | `map(myObject)` |
+| Version-specific method dispatch | `map(myObject)` |
